@@ -1,0 +1,17 @@
+{
+  "name": "chatwoot-ops-bot",
+  "version": "1.0.0",
+  "description": "Engosoft Operations routing bot for Chatwoot self-hosted (WhatsApp). State machine on Railway + Redis.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.7",
+    "express": "^4.19.2",
+    "ioredis": "^5.4.1",
+    "pino": "^9.5.0"
+  }
+}

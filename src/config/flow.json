@@ -1,0 +1,82 @@
+{
+  "start": "greeting",
+  "messages": {
+    "in_bh": "تمام يا فندم ✅ تم تسجيل بياناتك، وهيتم تحويلك لفريق {{department}} حالاً. لحظات ويتم الرد عليك 🙌",
+    "out_bh": "شكراً لتواصلك مع انجوسوفت 🌟\nمواعيد العمل الرسمية من السبت للخميس، 11 صباحاً – 9 مساءً.\nتم تسجيل طلبك وهيتم الرد عليك أول ما يبدأ الدوام. مستنينك 💙",
+    "unmatched": "معلش مش قادر أفهم اختيارك 🙏 هحوّلك لفريق خدمة العملاء يساعدك حالاً."
+  },
+  "nodes": {
+    "greeting": {
+      "type": "message",
+      "text": "أهلاً وسهلاً بيك في انجوسوفت 👋\nأنا المساعد الآلي، هساعدك أوصلك للقسم المناسب بسرعة.",
+      "addLabel": "Chatbot",
+      "next": "main_menu"
+    },
+
+    "main_menu": {
+      "type": "menu",
+      "text": "اختار الخدمة المطلوبة من القائمة 👇 (أو اكتب اسم القسم)",
+      "retryText": "اختار من القائمة من فضلك 🙏",
+      "items": [
+        {
+          "title": "المبيعات والتجهيزات",
+          "value": "sales",
+          "keywords": ["مبيعات", "تجهيزات", "بيع", "اسعار", "sales"],
+          "context": { "team": "sales", "department": "المبيعات والتجهيزات" },
+          "next": "ask_name"
+        },
+        {
+          "title": "برمجة وذكاء اصطناعي",
+          "value": "ai",
+          "keywords": ["ذكاء", "اصطناعي", "بوت", "اتمته", "ai", "automation", "chatbot"],
+          "context": { "team": "ai", "department": "البرمجة والذكاء الاصطناعي" },
+          "next": "ask_name"
+        },
+        {
+          "title": "التصميم والتحليل",
+          "value": "design",
+          "keywords": ["تصميم", "تحليل", "ui", "ux", "design"],
+          "context": { "team": "design", "department": "التصميم والتحليل" },
+          "next": "ask_name"
+        },
+        {
+          "title": "البرمجة والتطوير",
+          "value": "dev",
+          "keywords": ["برمجة", "تطوير", "موقع", "تطبيق", "web", "app", "development"],
+          "context": { "team": "dev", "department": "البرمجة والتطوير" },
+          "next": "ask_name"
+        },
+        {
+          "title": "التسويق",
+          "value": "marketing",
+          "keywords": ["تسويق", "اعلان", "سوشيال", "marketing", "ads"],
+          "context": { "team": "marketing", "department": "التسويق" },
+          "next": "ask_name"
+        }
+      ]
+    },
+
+    "ask_name": {
+      "type": "question",
+      "text": "ممكن حضرتك اسمك بالكامل؟",
+      "field": "name",
+      "next": "ask_phone"
+    },
+    "ask_phone": {
+      "type": "question",
+      "text": "تمام يا {{name}} 🙏 ممكن رقم تليفونك للتواصل؟",
+      "field": "phone",
+      "validate": "phone",
+      "retryText": "الرقم مش واضح، ابعت رقم موبايل صحيح من فضلك 📱",
+      "next": "ask_inquiry"
+    },
+    "ask_inquiry": {
+      "type": "question",
+      "text": "اكتبلنا استفسارك بالتفصيل وهنوصلك للمختص فوراً 📝",
+      "field": "inquiry",
+      "next": "handoff"
+    },
+
+    "handoff": { "type": "handoff" }
+  }
+}

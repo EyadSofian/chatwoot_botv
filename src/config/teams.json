@@ -1,0 +1,7 @@
+{
+  "sales":     { "team_id": 0, "labels_in": ["New Customer"],    "agent_group": "Moderation Team" },
+  "ai":        { "team_id": 0, "labels_in": ["Ops Engineering"], "agent_group": "Engineering Team" },
+  "design":    { "team_id": 0, "labels_in": ["Ops Architecture"],"agent_group": "Architecture Team" },
+  "dev":       { "team_id": 0, "labels_in": ["Ops Development"],  "agent_group": "Development Team" },
+  "marketing": { "team_id": 0, "labels_in": ["Complain"],        "agent_group": "Moderation Team" }
+}
